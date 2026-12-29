@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\DD}[1]{\boldsymbol{\Delta}^{0}_{#1}}
+\newcommand{\PP}[1]{\boldsymbol{\Pi}^{0}_{#1}}
+\newcommand{\SSi}[1]{\boldsymbol{\Sigma}^{0}_{#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Toasts with closed and $G_\delta$ layers}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\usepackage{xurl}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A toast is a sequence of layers, made of finite pieces, in the graph of a group
+action, with a separation condition between layers. The pieces of a toast with
+$\DD{\xi+1}$ layers can be regrouped into a toast with $\PP{\xi}$ layers and
+exactly the same pieces, for every $\xi\geq2$ on a Polish space and for $\xi=1$
+on a zero-dimensional one. Hence free continuous actions of $\Z^d$ have toasts
+with closed layers on zero-dimensional Polish spaces, which answers Question
+1.10 of Unger, Varadarajan and Weilacher, and toasts with $G_\delta$ layers on
+all Polish spaces.
+\end{abstract}
+
+\noindent\textbf{Keywords:} toasts, Borel combinatorics, Borel hierarchy, group
+actions. \textbf{MSC 2020:} 03E15, 37B05, 05C63.
+
+\section{Introduction}\label{sec:intro}
+Gao, Jackson, Krohne and Seward introduced toasts and constructed them for free
+Borel actions of $\Z^d$ \cite{gjks}. Marks and Unger used them to square the
+circle with Borel pieces \cite{mu}, and M\'ath\'e, Noel and Pikhurko lowered the
+Borel complexity of the pieces and controlled their boundaries \cite{mnp}.
+Unger, Varadarajan and Weilacher obtained $G_\delta$ pieces \cite{uvw}. On the
+way they showed that free continuous actions of $\Z^d$ have toasts with $\DD3$
+layers on Polish spaces and $\DD2$ layers on zero-dimensional ones, wrote that
+they did not know whether this complexity is optimal, and asked for closed
+layers in the zero-dimensional case \cite[Theorem 1.9 and Question 1.10]{uvw}.
+
+We prove that in both settings the complexity of the layers can be lowered
+without touching the pieces, to $\PP2$ and to closed (Theorem~\ref{thm:main},
+Corollary~\ref{cor:zd}). The idea is short. The pieces of one layer are indexed
+by a set of base points of class $\DD{\xi+1}$, and by the classical reduction
+argument \cite{kec} such a set is a disjoint union of countably many sets of
+class $\PP{\xi}$. Each of these supplies a layer of its own. The only constraint on the order of the new layers is that a piece
+must come after the pieces of earlier layers near it, and this can be arranged
+by first splitting the sets of base points according to where those earlier
+pieces went, so that each set has finitely many predecessors.
+
+Section~\ref{sec:setup} fixes definitions and states the results,
+Section~\ref{sec:facts} collects two facts, Section~\ref{sec:proof} proves the
+theorem, and Section~\ref{sec:open} shows that on compact spaces closed cannot
+be improved to open. A table of notation is at the end
+(page~\pageref{sec:notation}).
+
+\section{Definitions and statements}\label{sec:setup}
+Throughout, \phantomsection\label{d:gamma}$\Gamma$ is a countably infinite group with a finite
+symmetric generating set $S$, and \phantomsection\label{d:len}$|\gamma|$ is the word length of
+$\gamma\in\Gamma$. \phantomsection\label{d:elem}Elements of $\Gamma$ are written $\gamma$, $g$, $h$, $f$, $\delta$
+and $u$, and $s$ stands for an element of $S$. \phantomsection\label{d:nats}We write
+$\N=\{0,1,2,\dots\}$, $\Z^d$ for the integer lattice and $\mathbb T^k$ for the
+torus. The group acts freely and by
+homeomorphisms on a Polish space
+\phantomsection\label{d:x}$X$, whose points are written $x$, $y$ and $z$. The \emph{Schreier graph}
+\phantomsection\label{d:g}$G$ has vertex set $X$ and edges $\{x,sx\}$ with $s\in S$. Its graph
+distance \phantomsection\label{d:dist}$\dist$ is infinite between different orbits, and
+$\dist(gx,hx)=|hg^{-1}|$. The \emph{inner boundary}
+\phantomsection\label{d:bd}$\partial_{\rm i}R$ of $R\subseteq X$ is the set of points of $R$
+with a neighbour outside $R$. For $r\geq1$ the graph \phantomsection\label{d:power}$G_{\leq r}$
+joins two distinct points at distance at most $r$. \phantomsection\label{d:classes}We use the Borel classes
+$\SSi{\xi}$, $\PP{\xi}$ and $\DD{\xi}=\SSi{\xi}\cap\PP{\xi}$, for countable ordinals $\xi$ and $\eta$;
+closed, $F_\sigma$ and $G_\delta$ sets are those in $\PP1$, $\SSi2$ and $\PP2$.
+
+Following \cite[Definition 2.6]{uvw}, a \phantomsection\label{d:toast}\emph{$q$-toast} is a
+sequence $(T_j)_{j\in\N}$ of subsets of $X$, its \emph{layers}, such that the
+layers cover $X$; for each $j$ the components of $G_{\leq q}$ on $T_j$, the
+\emph{pieces} of layer $j$, written $C$ or $D$ below, have diameter in $\dist$ at most some number
+\phantomsection\label{d:D}$D_j$; and $\dist(T_i,\partial_{\rm i}T_j)\geq q$ whenever $i<j$. Layer indices are written $i$
+and $j$.
+
+\begin{theorem}\label{thm:main}
+Let $q\geq1$, let $\xi\geq1$ be a countable ordinal, and assume that $X$ is
+zero-dimensional if $\xi=1$. Let $(T_j)_{j\in\N}$ be a $q$-toast on $G$ with
+$\DD{\xi+1}$ layers. There is a $q$-toast $(T'_t)_{t\in\N}$ with $\PP{\xi}$
+layers such that the pieces of $(T'_t)$ are exactly the pieces of $(T_j)$. Each
+piece of $T'_t$ is a piece of some $T_j$ with $j<t$; in particular it has
+diameter at most $\max_{j<t}D_j$.
+\end{theorem}
+
+\begin{corollary}\label{cor:zd}
+Let $\Z^d$ act freely and continuously on a Polish space $X$, let $G$ be its
+Schreier graph for a finite symmetric generating set, and let $q\geq1$.
+\begin{enumerate}
+\item[\textup{(a)}] If $X$ is zero-dimensional, $G$ has a $q$-toast with closed
+layers.
+\item[\textup{(b)}] In general $G$ has a $q$-toast with $G_\delta$ layers.
+\end{enumerate}
+In both cases the pieces are those of the toast of \cite[Theorem 1.9]{uvw}.
+The same holds for every infinite finitely generated group such that the free
+part of its Bernoulli shift has clopen witnesses to asymptotic dimension.
+\end{corollary}
+\begin{proof}
+Unger, Varadarajan and Weilacher \cite[Theorem 1.9]{uvw} give $q$-toasts with
+$\DD2$ layers in case (a) and with $\DD3$ layers in general; for zero-dimensional spaces and $\Z^d$ this is
+\cite[Theorem 1.8]{uvw}, going back to \cite{gjks}. Apply
+Theorem~\ref{thm:main} with $\xi=1$ and $\xi=2$.
+\end{proof}
+
+\paragraph{On Question 1.10.}
+The question asks for a $1$-toast with closed layers and notes that open layers
+are ruled out by compactness. With \cite[Definition 2.6]{uvw} as worded, $q=1$
+asks for very little: the colour classes of a countable proper colouring of $G$
+by clopen sets, which exists because the action is free and $X$ is
+zero-dimensional, have single points as pieces and satisfy all three
+conditions. These layers are clopen. So with the definition as worded even a
+$1$-toast with clopen layers exists, on compact spaces too, although open
+layers are said to be ruled out there. So a stronger property of the toast is
+meant, such as a larger $q$, or that every finite subset of an orbit lies in one
+piece (compare Proposition~\ref{prop:open}). Corollary~\ref{cor:zd}(a) covers
+these readings, because it keeps the pieces of the known toast and holds for
+every $q$. For instance that toast has the second property, by \cite[Lemmas 5.6
+and 5.9]{uvw} applied to a large ball, and so the new one has it too.
+
+\section{Two facts}\label{sec:facts}
+The proof needs a way to cut a set of base points into simpler sets, and a way
+to choose one base point in every piece. The first is the usual reduction
+argument, see \cite[Theorem 22.16]{kec}.
+
+\begin{lemma}\label{lem:split}
+Let $\xi\geq1$ and let $X$ be a metrizable space, zero-dimensional and Polish if
+$\xi=1$. Every $\SSi{\xi+1}$ set $A\subseteq X$ is a disjoint union of countably
+many $\PP{\xi}$ sets.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{d:split}First, every $\SSi{\xi}$ set $W$ is a disjoint union of countably many
+$\PP{\xi}$ sets. For $\xi=1$ the open set $W$ is a disjoint union of countably
+many clopen sets. For $\xi\geq2$ write $W=\bigcup_kE_k$ with
+$E_0\subseteq E_1\subseteq\cdots$, each $E_k$ in $\PP{\eta}$ for some
+$\eta<\xi$; then $E_0$ and the differences $E_k\setminus E_{k-1}$ are in
+$\PP{\xi}$, disjoint, and cover $W$. Now write $A=\bigcup_nH_n$ with
+$H_0\subseteq H_1\subseteq\cdots$ in $\PP{\xi}$, and put $H_{-1}=\emptyset$.
+Split the $\SSi{\xi}$ set $X\setminus H_{n-1}$ into disjoint $\PP{\xi}$ sets
+$R_{n,m}$. The sets $H_n\cap R_{n,m}$, over all $n$ and $m$, are in $\PP{\xi}$,
+disjoint, and cover $A$.
+\end{proof}
+
+For example, in $\{0,1\}^{\N}$ the open set of all sequences other than
+$111\dots$ is the disjoint union of the clopen cylinders of sequences beginning
+with $1^m0$. A layer whose set of base points is that open set will be replaced
+below by countably many closed pieces of layers, one for each $m$.
+
+\begin{lemma}\label{lem:order}
+There is a linear order $<$ on $X$ such that for every $\gamma\neq1$ the set
+$\{x:x<\gamma x\}$ is $\DD2$.
+\end{lemma}
+\begin{proof}
+Let $(U_n)$ be a countable base and order points by the lexicographic order of
+the sequences $c(x)=(1_{U_n}(x))_{n\in\N}$\phantomsection\label{d:order}, where $1_U$ is the
+indicator function of $U$; the map $c$ is injective. The set $\{x:c(x)<c(\gamma x)\}$ is the union over $n$ of the sets of
+points with $x\notin U_n$, $\gamma x\in U_n$, and the same membership for $x$ and
+$\gamma x$ in $U_m$ for $m<n$. So it is $\SSi2$. Since $\gamma x\neq x$, its
+complement is $\{x:c(\gamma x)<c(x)\}$, which is $\SSi2$ for the same reason.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+Let $(T_j)$ be as in Theorem~\ref{thm:main}. Its pieces are finite. A finite set
+$C$ cannot be a piece of two layers $i<j$: its orbit is infinite, so as a piece
+of $T_j$ it has a point $y\in\partial_{\rm i}T_j$, and then
+$\dist(T_i,\partial_{\rm i}T_j)=0$.
+
+The \emph{base point} of a piece $C$ is its least point $x$ for $<$, and its
+\emph{shape} is the finite set $F=\{\gamma:\gamma x\in C\}$, so that
+\phantomsection\label{d:shape}$C=Fx$ and $1\in F$. Only finitely many shapes occur in layer
+$j$. Let \phantomsection\label{d:anchors}$A_{j,F}$ be the set of base points of pieces of layer
+$j$ with shape $F$, and let
+\phantomsection\label{d:shapeball}$B_q(F)=\{\delta g:g\in F,\ |\delta|\leq q\}$. A point $x$
+lies in $A_{j,F}$ exactly when $\gamma x\in T_j$ for $\gamma\in F$;
+$\gamma x\notin T_j$ for $\gamma\in B_q(F)\setminus F$; the set $F$ is connected
+when $g,h$ with $|hg^{-1}|\leq q$ are joined; and $x<\gamma x$ for
+$\gamma\in F\setminus\{1\}$. By Lemma~\ref{lem:order}, $A_{j,F}$ is
+$\DD{\xi+1}$.
+
+\paragraph{Splitting the base points.}
+We cut every $A_{j,F}$ into countably many $\PP{\xi}$ sets, called \emph{parts},
+by recursion on $j$. Assume this is done for all layers $i<j$. A piece of an
+earlier layer near a piece of shape $F$ is described by a triple
+\phantomsection\label{d:tau}$\tau=(i,E,u)$ with $i<j$, $E$ a shape of layer $i$, and
+$u\in\Gamma$ such that $|guf^{-1}|\leq q$ for some $g\in E$ and $f\in F$; it
+stands for the set $Eux$, which is then within distance $q$ of $Fx$. There are
+finitely many such triples. For $x\in A_{j,F}$ let \phantomsection\label{d:rho}$\rho_\tau(x)$
+be the part of $A_{i,E}$ that contains $ux$, or ``none'' if
+$ux\notin A_{i,E}$. For a part $P$ the condition $\rho_\tau(x)=P$ reads
+$x\in u^{-1}P$, which is $\PP{\xi}$, and $\rho_\tau(x)=$ ``none'' reads
+$x\in u^{-1}(X\setminus A_{i,E})$, which is $\DD{\xi+1}$. So the points of
+$A_{j,F}$ with a given list of values $(\rho_\tau)_\tau$ form a $\SSi{\xi+1}$
+set. There are countably many lists, and these sets partition $A_{j,F}$. Cut
+each of them by Lemma~\ref{lem:split}.
+
+A part $K$ of $A_{j,F}$ thus comes with the finite list \phantomsection\label{d:list}$L(K)$ of
+parts that occur as values $\rho_\tau$ on it. If $x\in K$ and $C$ is a piece of
+a layer $i<j$ within distance $q$ of $Fx$, then the part containing the base
+point of $C$ belongs to $L(K)$: write that base point as $ux$ and the shape of
+$C$ as $E$, and note that $(i,E,u)$ is one of the triples.
+
+\paragraph{The new layers.}
+Give the nonempty parts, over all $j$ and $F$, distinct numbers
+\phantomsection\label{d:num}$n(K)\in\N$ with $n(K)\geq j$ for the parts of layer $j$, and
+define by recursion on $j$
+\[
+  w(K)=1+\max\bigl(\{n(K)\}\cup\{w(K'):K'\in L(K)\}\bigr).
+\]
+\phantomsection\label{d:new}The new layers are $T'_t$, with indices written $t$ and $s$. Since
+$w(K)>n(K)$, only finitely many parts have $w(K)=t$, and they come from
+layers $j<t$. Writing $F_K$ for the shape of the part $K$, set
+\[
+  T'_t=\bigcup_{w(K)=t}F_KK ,\qquad F_KK=\bigcup_{\gamma\in F_K}\gamma K .
+\]
+This is a finite union of $\PP{\xi}$ sets, so it is $\PP{\xi}$.
+Figure~\ref{fig:order} shows the order.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw (0,0) -- (13,0);
+  \foreach \k in {0,...,26} \draw (0.5*\k,-0.06) -- (0.5*\k,0.06);
+  \draw[thick,rounded corners] (0.75,-0.75) rectangle (9.25,0.75);
+  \draw[thick,rounded corners] (2.25,-0.35) rectangle (4.25,0.35);
+  \draw[thick,rounded corners] (9.75,-0.35) rectangle (12.25,0.35);
+  \node at (3.25,-1.1) {$C_1$, $w=2$};
+  \node at (11,-1.1) {$C_2$, $w=5$};
+  \node at (5,1.1) {$D$, $w=6$};
+\end{tikzpicture}
+\caption{A piece $D$ of some layer, a piece $C_1$ of an earlier layer inside it
+and a piece $C_2$ of an earlier layer at distance $q$ from it. The part that
+carries $D$ records which parts carry $C_1$ and $C_2$, and receives a larger
+index $w$ than both.}
+\label{fig:order}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every piece $C=Fx$ of $(T_j)$ has its base point in exactly one part $K$; we say
+$C$ is \emph{assigned} to $t=w(K)$. Thus each piece is assigned once, and $T'_t$
+is the union of the pieces assigned to $t$. In particular the layers $T'_t$
+cover $X$.
+
+Let $C\neq D$ be assigned to the same $t$, from layers $i\leq j$. Then
+$\dist(C,D)>q$: for $i=j$ because $C$ and $D$ are different components of
+$G_{\leq q}$ on $T_j$, and for $i<j$ because otherwise the part of $C$ would lie
+in the list of the part of $D$, making $w$ larger for $D$ than for $C$. Each
+assigned piece is connected in $G_{\leq q}$. Hence the components of
+$G_{\leq q}$ on $T'_t$ are exactly the pieces assigned to $t$, and each comes
+from a layer $j<t$.
+
+It remains to check the separation condition. Let $t<s$, $x\in T'_t$ and
+$y\in\partial_{\rm i}T'_s$. Let $C\ni x$ be assigned to $t$ from layer $i$, and
+$D\ni y$ to $s$ from layer $j$. Then $C\neq D$, and $y$ has a neighbour
+$z\notin T'_s$, so $z\notin D$. If $i=j$ then $\dist(C,D)>q$. If $i<j$ then
+$z\notin T_j$, since otherwise $z$ would belong to $D$; so
+$y\in\partial_{\rm i}T_j$ and $\dist(x,y)\geq q$ by the toast property of
+$(T_j)$. If $i>j$ then $\dist(C,D)>q$, since otherwise $D$ is a piece of an
+earlier layer near $C$, so that $w$ is larger for $C$ than for $D$, that is
+$t>s$. In all cases $\dist(x,y)\geq q$.
+\end{proof}
+
+\section{Open layers}\label{sec:open}
+Jackson and Kang study a related notion, the continuous toast. It is a sequence
+of finite equivalence relations inside the orbit relation, each on its own set
+of points, such that these sets cover the space, two classes from different
+levels are disjoint or nested, every class lies in the interior of a class of
+some higher level and, for each level and each $g$ in the group, the set of
+points $x$ equivalent to $gx$ is clopen
+\cite[Definitions 1.3 and 2.25]{jk}. For a zero-dimensional compact metric space with a
+hyperaperiodic point they show that there is none \cite[Lemma 2.28]{jk}, and for
+free actions of $\Z^d$ on zero-dimensional spaces they build continuous toasts
+on the members of a finite cover by invariant $G_\delta$ sets
+\cite[Theorem 2.40]{jk}. For the toasts considered here we have the
+following.
+\begin{proposition}\label{prop:open}
+Suppose $X$ is compact and nonempty. For $q\geq2$, no $q$-toast on $G$ has all
+its layers open. For $q=1$, no $1$-toast in which every finite subset of an
+orbit lies in one piece has all its layers open.
+\end{proposition}
+\begin{proof}
+Suppose $(T_j)$ has open layers, and let $N$\phantomsection\label{d:N} be least with
+$X=T_0\cup\cdots\cup T_N$. For $m>N$ the set $\partial_{\rm i}T_m$ is at
+distance at least $q\geq1$ from all of $X$, so it is empty; then $T_m$ is a
+union of orbits, and bounded pieces force $T_m=\emptyset$. By minimality $T_N$
+is nonempty. Let $C$ be a piece of layer $N$ and $z\notin C$ a neighbour of a
+point $y\in C$. Then $z\notin T_N$, so $y\in\partial_{\rm i}T_N$. If $q\geq2$,
+take $n<N$ with $z\in T_n$; then $\dist(z,y)=1<q$, which is impossible. If $q=1$
+and $C\cup\{z\}$ lies in a piece of a layer $n$, then $n<N$, and
+$y\in T_n\cap\partial_{\rm i}T_N$, which is also impossible.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Do free actions of $\Z^d$ by translations on a torus $\mathbb T^k$ admit
+toasts with closed layers? Unger, Varadarajan and Weilacher give $\DD2$ layers
+there \cite[Theorem 1.7]{uvw}, and Theorem~\ref{thm:main} does not improve them,
+because Lemma~\ref{lem:split} fails for $\xi=1$ in a connected space: by
+Sierpi\'nski's theorem an open arc is not a disjoint union of countably many
+compact sets.
+\item Which free continuous actions of $\Z^d$ on zero-dimensional Polish spaces
+have a $2$-toast with clopen layers? By Proposition~\ref{prop:open}, applied to
+invariant subsets, there can be no nonempty compact invariant set. Is that
+enough? Theorem~\ref{thm:main} stops at closed layers, since the sets of
+Lemma~\ref{lem:split} are not open. For $\Z^d$ on zero-dimensional spaces,
+continuous toasts exist on the members of a finite cover by invariant
+$G_\delta$ sets \cite[Theorem 2.40]{jk}.
+\item Which free continuous actions of $\Z^d$ on Polish spaces admit toasts with
+$\DD2$ layers? In general the known layers are $\DD3$, and
+Theorem~\ref{thm:main} turns them into $\PP2$ layers, which need not be $\DD2$.
+\item For which finitely generated groups do all free continuous actions on
+zero-dimensional Polish spaces have, for every $q$, a $q$-toast with $\DD2$
+layers in which each finite subset of an orbit lies in one piece? By
+Theorem~\ref{thm:main} closed layers then follow, but the theorem does not
+produce a toast where none is given.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and innovation
+program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific
+Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science
+Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+The research used Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+The paper uses no code or data. Its source is available at
+\url{https://github.com/yspennstate/toasts-closed-gdelta-layers}. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+The author holds equity in and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems
+in mathematics, whose goals and methods were set by the author. Two AI agents
+contributed. An agent running OpenAI Codex, working on Baire class one toasts
+and coset rules on integer lattices, wrote a longer draft containing a lemma for
+lattice actions on zero-dimensional spaces: cut the sets of base points of toast
+pieces into closed parts, and order the parts so that every subpiece comes
+before the piece that contains it. Claude (Anthropic), run as an agent in Claude Code, checked that argument
+against the source paper and replaced the order by inclusion with an order by
+proximity, which keeps the pieces and the separation parameter. It also extended
+the result to finitely generated groups and to higher Borel classes, added the
+remark on Question 1.10, the statement on open layers and the open problems, and
+wrote the text. The two agents did not work together
+directly: the draft of the first was handed to the second as a file. The work had three stages: a draft, a check with rewriting, and a read with
+corrections. A third AI agent, another
+instance of Claude that was new to the paper, read the proofs and the quoted
+definition, question and theorem against the arXiv text, searched for earlier
+answers to the question and pointed to \cite{jk}; it ran in a separate session,
+and Claude applied its comments to the paper. Known
+before this work are the existence of toasts for $\Z^d$, due to Gao, Jackson,
+Krohne and Seward \cite{gjks}; the $\DD2$ and $\DD3$ bounds on their layers, due
+to Unger, Varadarajan and Weilacher \cite{uvw}; and the classical reduction
+argument for Borel classes \cite{kec}. Applications of toasts to circle
+squaring are due to Marks and Unger \cite{mu} and to M\'ath\'e, Noel and
+Pikhurko \cite{mnp}. The regrouping into layers of lower Borel class is what is
+new here.
+
+The author chose the research direction and set the goals and the rules of the
+work, in December 2026. Claude compared the statements quoted from Unger,
+Varadarajan and Weilacher and from Jackson and Kang, with their hypotheses and
+numbering, against the arXiv texts, and checked the journal and preprint references against arXiv and
+Crossref records. Claude wrote the \LaTeX\ source of the manuscript, including
+the figure, and checked the typeset pages. No proof assistant, computer calculation,
+search for counterexamples or data set is used, and no code accompanies the
+paper. The author is responsible for every statement and any remaining error.
+
+\begin{thebibliography}{9}
+\bibitem{gjks} S. Gao, S. Jackson, E. Krohne and B. Seward, \emph{Borel
+combinatorics of abelian group actions}, preprint, 2024.
+\href{https://arxiv.org/abs/2401.13866}{arXiv:2401.13866}.
+\bibitem{jk} S. Jackson and H. M. Kang, \emph{Continuous hyperfiniteness},
+arXiv:2612.23502, 2026.
+
+\bibitem{kec} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate
+Texts in Mathematics 156, Springer, 1995.
+\bibitem{mu} A. S. Marks and S. T. Unger, \emph{Borel circle squaring}, Ann.
+of Math. 186 (2017), 581--605.
+\href{https://doi.org/10.4007/annals.2017.186.2.4}{doi:10.4007/annals.2017.186.2.4}.
+\bibitem{mnp} A. M\'ath\'e, J. A. Noel and O. Pikhurko, \emph{Circle squaring
+with pieces of small boundary and low Borel complexity}, Adv. Math. 484 (2026),
+110685. \href{https://doi.org/10.1016/j.aim.2025.110685}{doi:10.1016/j.aim.2025.110685}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{uvw} S. Unger, N. Varadarajan and F. Weilacher, \emph{$G_\delta$ circle
+squaring}, preprint, 2026.
+\href{https://arxiv.org/abs/2601.19039}{arXiv:2601.19039v2}.
+\end{thebibliography}
+
+\newpage
+\section*{Table of notation}\label{sec:notation}
+\renewcommand{\arraystretch}{1.3}
+\pdflinkmargin=0pt
+\begin{longtable}{p{0.2\textwidth}p{0.42\textwidth}p{0.08\textwidth}p{0.17\textwidth}}
+Symbol & Meaning & Section & Defined at\\ \hline
+\endhead
+$\Gamma$, $S$ & group and finite symmetric generating set & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:gamma]{p.~\pageref*{d:gamma}}\\
+$\gamma$, $g$, $h$, $f$, $\delta$, $u$, $s$ & elements of $\Gamma$ ($s\in S$ in edges) & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:elem]{p.~\pageref*{d:elem}}\\
+$|\gamma|$ & word length & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:len]{p.~\pageref*{d:len}}\\
+$\N$, $\Z^d$, $\mathbb T^k$ & natural numbers with $0$, integer lattice, torus & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:nats]{p.~\pageref*{d:nats}}\\
+$X$; $x$, $y$, $z$ & Polish space with the free action; its points & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:x]{p.~\pageref*{d:x}}\\
+$G$ & Schreier graph & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:g]{p.~\pageref*{d:g}}\\
+$\dist$ & graph distance, infinite between orbits & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:dist]{p.~\pageref*{d:dist}}\\
+$\partial_{\rm i}R$ & inner boundary of the set $R$ & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:bd]{p.~\pageref*{d:bd}}\\
+$G_{\leq r}$ & graph joining points at distance at most $r$ & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:power]{p.~\pageref*{d:power}}\\
+$\SSi{\xi}$, $\PP{\xi}$, $\DD{\xi}$; $\xi$, $\eta$ & Borel classes and their ordinals & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:classes]{p.~\pageref*{d:classes}}\\
+$q$, $T_j$, $C$, $D$, $i$, $j$ & toast parameter, layers, pieces, layer indices & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:toast]{p.~\pageref*{d:toast}}\\
+$D_j$ & diameter bound for the pieces of layer $j$ & \hyperref[sec:setup]{\ref*{sec:setup}} & \hyperref[d:D]{p.~\pageref*{d:D}}\\
+$A$, $H_n$, $R_{n,m}$, $W$, $E_k$ & sets used to split a $\SSi{\xi+1}$ set & \hyperref[sec:facts]{\ref*{sec:facts}} & \hyperref[d:split]{p.~\pageref*{d:split}}\\
+$U_n$, $c(x)$, $<$ & base, code of a point and the order it gives & \hyperref[sec:facts]{\ref*{sec:facts}} & \hyperref[d:order]{p.~\pageref*{d:order}}\\
+$F$, $Fx$ & shape, and the piece with shape $F$ and base point $x$ & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:shape]{p.~\pageref*{d:shape}}\\
+$A_{j,F}$ & base points of pieces of layer $j$ with shape $F$ & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:anchors]{p.~\pageref*{d:anchors}}\\
+$B_q(F)$ & shape $F$ thickened by $q$ & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:shapeball]{p.~\pageref*{d:shapeball}}\\
+$\tau=(i,E,u)$, $E$ & possible earlier piece nearby, its shape & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:tau]{p.~\pageref*{d:tau}}\\
+$\rho_\tau$ & part carrying that piece, or none & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:rho]{p.~\pageref*{d:rho}}\\
+$K$, $L(K)$ & a part of a base point set, and the earlier parts near it & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:list]{p.~\pageref*{d:list}}\\
+$n(K)$, $w(K)$, $F_K$ & number, new layer index and shape of $K$ & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:num]{p.~\pageref*{d:num}}\\
+$T'_t$, $t$, $s$ & new layers and their indices & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[d:new]{p.~\pageref*{d:new}}\\
+$N$ & least index with $X=T_0\cup\dots\cup T_N$ & \hyperref[sec:open]{\ref*{sec:open}} & \hyperref[d:N]{p.~\pageref*{d:N}}\\
+\end{longtable}
+\end{document}
